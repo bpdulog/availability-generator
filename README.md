@@ -2,6 +2,8 @@
 
 A static, GitHub Pages-ready web app that recreates the `Availability` tab from `Job App Tracker.xlsx` and renders a crisp PNG schedule image you can paste directly into interview and call replies. Plain HTML, CSS, and JavaScript with no dependencies, backend, or build step.
 
+[Open the generator](https://bpdulog.github.io/availability-generator/) · [Source repository](https://github.com/bpdulog/availability-generator)
+
 ## Features
 
 - **Excel-faithful layout**: Matches the `Times are in ET` banner, navy weekday header (`Monday`–`Friday`), `d-mmm` date row, alternating 1-hour white/gray zebra bands from `9:00 AM` to `7:30 PM` in 30-minute increments, and `#00B050` green available blocks.
