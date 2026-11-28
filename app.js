@@ -127,7 +127,7 @@
           state.startMinutes = parsed.startMinutes;
           state.endSlotMinutes = parsed.endSlotMinutes;
         }
-        if (parsed.themeId === 'excel' || parsed.themeId === 'modern') {
+        if (parsed.themeId === 'excel' || parsed.themeId === 'modern' || parsed.themeId === 'velar') {
           state.themeId = parsed.themeId;
         }
         if (parsed.selected && typeof parsed.selected === 'object') {
@@ -214,7 +214,11 @@
     var weeks = Schedule.buildWeeks(state.startDate, state.weekCount, state.includeWeekends);
     var slots = Schedule.buildTimeSlots(state.startMinutes, state.endSlotMinutes, 30);
     var tzLabel = getActiveTimezoneLabel();
-    var themeClass = state.themeId === 'modern' ? ' theme-modern' : '';
+    var themeClass = state.themeId === 'modern'
+      ? ' theme-modern'
+      : state.themeId === 'velar'
+        ? ' theme-velar'
+        : '';
 
     var html = '';
     for (var w = 0; w < weeks.length; w++) {
@@ -593,7 +597,8 @@
     els.customEnd.addEventListener('change', onCustomHoursChange);
 
     els.themeSelect.addEventListener('change', function () {
-      state.themeId = els.themeSelect.value === 'modern' ? 'modern' : 'excel';
+      var nextTheme = els.themeSelect.value;
+      state.themeId = (nextTheme === 'modern' || nextTheme === 'velar') ? nextTheme : 'excel';
       persistState();
       renderAll();
     });

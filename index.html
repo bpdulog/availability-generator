@@ -6,22 +6,38 @@
   <title>Availability Image Generator</title>
   <meta name="description" content="Interactive weekly availability grid that generates a clean schedule image to paste into interview and call replies.">
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Syne:wght@400;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
-  <div class="page-shell">
-    <header class="page-header">
-      <div>
-        <h1>Availability Image Generator</h1>
-        <p class="subtitle">Click or drag on the schedule grid to mark open 30-minute slots, then copy or download the image for your reply.</p>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <div class="masthead-top">
+        <span class="brand-mark">Availability<span class="brand-dot">.</span></span>
+        <span class="masthead-meta">Image Generator · Weekly Schedule</span>
       </div>
-      <div class="header-actions">
+      <h1 class="masthead-wordmark">Availability<span class="wordmark-dot">.</span></h1>
+      <div class="masthead-bottom">
+        <p class="masthead-tagline">Mark your open hours, then export a card that reads with clarity and restraint.</p>
+        <span class="masthead-aside">Interactive · Exportable · Private</span>
+      </div>
+    </div>
+  </header>
+
+  <section class="statement-band" aria-label="Overview and export actions">
+    <div class="statement-inner">
+      <p class="statement-copy">Every open hour, considered. Shape your week in half-hour increments, then copy or download a schedule that reads as deliberately as the rest of your reply.</p>
+      <div class="header-actions statement-actions">
         <button type="button" id="btn-copy-image" class="btn btn-primary">Copy Image</button>
         <button type="button" id="btn-download-png" class="btn btn-secondary">Download PNG</button>
         <button type="button" id="btn-copy-text" class="btn btn-ghost">Copy Text</button>
       </div>
-    </header>
+    </div>
+  </section>
 
+  <div class="page-shell">
     <div id="status-banner" class="status-banner" role="status" aria-live="polite" hidden></div>
 
     <section class="controls-panel" aria-label="Schedule settings">
@@ -90,6 +106,7 @@
         <select id="theme-select">
           <option value="excel">Classic Excel</option>
           <option value="modern">Modern Clean</option>
+          <option value="velar">Velar</option>
         </select>
       </div>
     </section>

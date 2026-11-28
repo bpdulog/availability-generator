@@ -56,6 +56,30 @@
       availableBg: '#16A34A',
       availableBorder: '#15803D',
       gridGapBg: '#FFFFFF',
+      cellRule: 'rgba(148, 163, 184, 0.22)',
+      frameBorder: '#CBD5E1',
+      fontFamily: 'Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif'
+    },
+    velar: {
+      id: 'velar',
+      label: 'Velar',
+      outerBg: '#F5F0EA',
+      bannerBg: '#1A1A1A',
+      bannerText: '#E8E4DF',
+      headerBg: '#213138',
+      headerText: '#F5F0EA',
+      dateBg: '#F5F0EA',
+      dateText: '#213138',
+      dateBorder: 'rgba(33, 49, 56, 0.45)',
+      rowEvenBg: '#F5F0EA',
+      rowOddBg: '#EDE5D9',
+      rowHairBorder: '#D5C9B9',
+      timeText: '#4C5A5F',
+      availableBg: '#213138',
+      availableBorder: '#182A30',
+      gridGapBg: '#F5F0EA',
+      cellRule: 'rgba(33, 49, 56, 0.10)',
+      frameBorder: '#213138',
       fontFamily: 'Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif'
     }
   };

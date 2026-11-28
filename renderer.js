@@ -50,7 +50,7 @@
     var weeks = Schedule.buildWeeks(state.startDate, state.weekCount, state.includeWeekends);
     var slots = Schedule.buildTimeSlots(state.startMinutes, state.endSlotMinutes, 30);
     var layout = computeLayout(weeks, slots);
-    var isModern = theme.id === 'modern';
+    var drawsCellRules = theme.id === 'modern' || theme.id === 'velar';
 
     canvas.width = Math.round(layout.totalWidth * scale);
     canvas.height = Math.round(layout.totalHeight * scale);
@@ -135,8 +135,8 @@
           ctx.fillStyle = isSelected ? theme.availableBg : rowBg;
           ctx.fillRect(cx, ry, layout.dayColWidth, layout.rowHeight);
 
-          if (isModern && !isSelected) {
-            ctx.strokeStyle = 'rgba(148, 163, 184, 0.22)';
+          if (drawsCellRules && !isSelected) {
+            ctx.strokeStyle = theme.cellRule || 'rgba(148, 163, 184, 0.22)';
             ctx.lineWidth = 0.75;
             ctx.beginPath();
             ctx.moveTo(cx + 0.5, ry);
@@ -172,9 +172,9 @@
         ctx.fillText(slot.label, bx + layout.timeColWidth - 10, ry + layout.rowHeight / 2 + 0.5);
       }
 
-      // Subtle outer frame in modern theme
-      if (isModern) {
-        ctx.strokeStyle = '#CBD5E1';
+      // Subtle outer frame in modern and velar themes
+      if (drawsCellRules) {
+        ctx.strokeStyle = theme.frameBorder || '#CBD5E1';
         ctx.lineWidth = 1;
         ctx.strokeRect(bx + 0.5, by + 0.5, layout.blockWidth - 1, layout.totalHeight - layout.padding * 2 - 1);
       }
