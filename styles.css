@@ -47,7 +47,7 @@ body {
 /* ---------------------------------------------------------------- Masthead */
 
 .masthead {
-  padding: clamp(26px, 4vw, 52px) clamp(20px, 4vw, 64px) 0;
+  padding: clamp(18px, 2.6vw, 32px) clamp(16px, 4vw, 64px) 0;
 }
 
 .masthead-inner {
@@ -60,8 +60,8 @@ body {
   flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
-  gap: 10px 24px;
-  padding-bottom: 14px;
+  gap: 8px 24px;
+  padding-bottom: 12px;
   border-bottom: 1px solid var(--line);
 }
 
@@ -87,14 +87,16 @@ body {
 }
 
 .masthead-wordmark {
-  margin: clamp(18px, 2.6vw, 36px) 0 0;
+  margin: clamp(14px, 2vw, 24px) 0 0;
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: clamp(2.9rem, 11.4vw, 10.25rem);
-  line-height: 0.82;
-  letter-spacing: -0.045em;
+  font-size: clamp(1.85rem, 6.4vw, 5.5rem);
+  line-height: 0.94;
+  letter-spacing: -0.04em;
   text-transform: uppercase;
   color: var(--teal);
+  max-width: 100%;
+  overflow-wrap: normal;
 }
 
 .masthead-bottom {
@@ -102,17 +104,17 @@ body {
   flex-wrap: wrap;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 14px 32px;
-  margin-top: clamp(16px, 2vw, 28px);
-  padding-bottom: clamp(22px, 3vw, 38px);
+  gap: 12px 32px;
+  margin-top: clamp(12px, 1.6vw, 20px);
+  padding-bottom: clamp(16px, 2.2vw, 26px);
   border-bottom: 1px solid var(--line);
 }
 
 .masthead-tagline {
   margin: 0;
-  max-width: 46ch;
-  font-size: clamp(0.95rem, 1.1vw, 1.08rem);
-  line-height: 1.6;
+  max-width: 52ch;
+  font-size: clamp(0.92rem, 1.05vw, 1.04rem);
+  line-height: 1.55;
   color: var(--text-main);
 }
 
@@ -128,7 +130,7 @@ body {
 /* --------------------------------------------------------- Statement band */
 
 .statement-band {
-  margin-top: clamp(6px, 1.2vw, 16px);
+  margin-top: clamp(4px, 0.8vw, 10px);
   background: var(--ink-band);
   color: var(--statement-text);
 }
@@ -136,20 +138,20 @@ body {
 .statement-inner {
   max-width: 1440px;
   margin: 0 auto;
-  padding: clamp(32px, 4.6vw, 60px) clamp(20px, 4vw, 64px);
+  padding: clamp(20px, 2.8vw, 34px) clamp(16px, 4vw, 64px);
   display: flex;
   flex-wrap: wrap;
-  align-items: flex-end;
+  align-items: center;
   justify-content: space-between;
-  gap: clamp(24px, 4vw, 56px);
+  gap: clamp(16px, 3vw, 40px);
 }
 
 .statement-copy {
   margin: 0;
-  max-width: 54ch;
+  max-width: 56ch;
   font-family: var(--font-body);
   font-weight: 300;
-  font-size: clamp(1.06rem, 1.75vw, 1.58rem);
+  font-size: clamp(0.98rem, 1.35vw, 1.25rem);
   line-height: 1.45;
   letter-spacing: -0.012em;
   color: var(--statement-text);
@@ -166,7 +168,7 @@ body {
 .page-shell {
   max-width: 1440px;
   margin: 0 auto;
-  padding: clamp(26px, 3.4vw, 44px) clamp(20px, 4vw, 64px) 56px;
+  padding: clamp(20px, 2.6vw, 32px) clamp(16px, 4vw, 64px) 48px;
 }
 
 /* ---------------------------------------------------------------- Buttons */
@@ -407,6 +409,11 @@ input:focus-visible {
   background: var(--paper-raised);
   border: 1px solid var(--line);
   border-radius: var(--radius-md);
+  min-width: 0;
+}
+
+.preview-section {
+  min-width: 0;
 }
 
 .editor-section {
@@ -885,7 +892,7 @@ input:focus-visible {
   }
 
   .masthead-wordmark {
-    font-size: clamp(2.7rem, 12.5vw, 5rem);
+    font-size: clamp(1.65rem, 6.2vw, 3.5rem);
   }
 
   .controls-panel {

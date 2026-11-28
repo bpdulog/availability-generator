@@ -128,13 +128,18 @@ async function main() {
     const screenshotPath = path.join(tempRoot, 'availability-generator-desktop.png');
     fs.writeFileSync(screenshotPath, Buffer.from(desktop.data, 'base64'));
 
+    assert.equal(await evaluate(`document.documentElement.scrollWidth <= innerWidth`), true, 'Desktop page must not overflow horizontally');
+    assert.equal(await evaluate(`(() => { const w = document.querySelector('.masthead-wordmark'); return w.scrollWidth <= w.clientWidth + 1; })()`), true, 'Desktop wordmark must not clip');
+
     await send('Emulation.setDeviceMetricsOverride', {
       width: 390,
       height: 844,
       deviceScaleFactor: 1,
       mobile: true
     });
+    assert.equal(await evaluate(`innerWidth`), 390, 'Mobile viewport must not zoom out due to overflow');
     assert.equal(await evaluate(`document.documentElement.scrollWidth <= innerWidth`), true, 'Mobile page must not overflow horizontally');
+    assert.equal(await evaluate(`(() => { const w = document.querySelector('.masthead-wordmark'); return w.scrollWidth <= w.clientWidth + 1; })()`), true, 'Mobile wordmark must not clip');
     assert.deepEqual(errors, [], 'Browser must have no JavaScript exceptions');
 
     console.log('Browser checks passed: grid rendering, slot selection, 2-week mode, themes, PNG export, and mobile layout.');
