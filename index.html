@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Availability Image Generator</title>
+  <meta name="description" content="Interactive weekly availability grid that generates a clean schedule image to paste into interview and call replies.">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="page-header">
+      <div>
+        <h1>Availability Image Generator</h1>
+        <p class="subtitle">Click or drag on the schedule grid to mark open 30-minute slots, then copy or download the image for your reply.</p>
+      </div>
+      <div class="header-actions">
+        <button type="button" id="btn-copy-image" class="btn btn-primary">Copy Image</button>
+        <button type="button" id="btn-download-png" class="btn btn-secondary">Download PNG</button>
+        <button type="button" id="btn-copy-text" class="btn btn-ghost">Copy Text</button>
+      </div>
+    </header>
+
+    <div id="status-banner" class="status-banner" role="status" aria-live="polite" hidden></div>
+
+    <section class="controls-panel" aria-label="Schedule settings">
+      <div class="control-group">
+        <label for="start-date">Week Starting</label>
+        <div class="date-nav">
+          <button type="button" id="btn-prev-week" class="btn btn-icon" title="Previous week" aria-label="Previous week">&lsaquo;</button>
+          <input type="date" id="start-date" aria-label="Start date">
+          <button type="button" id="btn-next-week" class="btn btn-icon" title="Next week" aria-label="Next week">&rsaquo;</button>
+          <button type="button" id="btn-this-week" class="btn btn-small">Reset Week</button>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <label for="week-count">Weeks</label>
+        <select id="week-count">
+          <option value="1">1 Week</option>
+          <option value="2">2 Weeks</option>
+        </select>
+      </div>
+
+      <div class="control-group">
+        <label for="day-scope">Days</label>
+        <select id="day-scope">
+          <option value="weekdays">Mon – Fri</option>
+          <option value="full">Mon – Sun</option>
+        </select>
+      </div>
+
+      <div class="control-group">
+        <label for="timezone-select">Time Zone</label>
+        <div class="inline-pair">
+          <select id="timezone-select">
+            <option value="ET">ET (Eastern)</option>
+            <option value="CT">CT (Central)</option>
+            <option value="MT">MT (Mountain)</option>
+            <option value="PT">PT (Pacific)</option>
+            <option value="UTC">UTC</option>
+            <option value="custom">Custom</option>
+          </select>
+          <input type="text" id="timezone-custom" class="custom-tz-input" maxlength="24" placeholder="e.g. EST / GMT+1" aria-label="Custom time zone label" hidden>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <label for="hours-preset">Hours</label>
+        <select id="hours-preset">
+          <option value="excel">9:00 AM – 7:30 PM (Excel)</option>
+          <option value="business">9:00 AM – 5:00 PM</option>
+          <option value="extended">8:00 AM – 8:00 PM</option>
+          <option value="custom">Custom Range</option>
+        </select>
+      </div>
+
+      <div class="control-group" id="custom-hours-group" hidden>
+        <label for="custom-start">Custom Range</label>
+        <div class="inline-pair">
+          <select id="custom-start" aria-label="Start time"></select>
+          <span class="range-sep">to</span>
+          <select id="custom-end" aria-label="Last slot start time"></select>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <label for="theme-select">Card Style</label>
+        <select id="theme-select">
+          <option value="excel">Classic Excel</option>
+          <option value="modern">Modern Clean</option>
+        </select>
+      </div>
+    </section>
+
+    <main class="workspace-grid">
+      <section class="editor-section" aria-label="Interactive availability grid">
+        <div class="toolbar">
+          <div class="toolbar-left">
+            <span class="badge" id="slot-summary-badge">0 hrs selected</span>
+            <span class="hint-text">Tip: Click a cell or drag a rectangle to toggle availability.</span>
+          </div>
+          <div class="toolbar-actions">
+            <button type="button" id="btn-fill-9to5" class="btn btn-small">Fill 9–5</button>
+            <button type="button" id="btn-save-template" class="btn btn-small">Save Template</button>
+            <button type="button" id="btn-apply-template" class="btn btn-small">Apply Template</button>
+            <button type="button" id="btn-clear-all" class="btn btn-small btn-danger-subtle">Clear All</button>
+          </div>
+        </div>
+
+        <div id="grid-container" class="grid-container"></div>
+      </section>
+
+      <aside class="preview-section" aria-label="Generated image and text summary">
+        <div class="preview-card">
+          <div class="preview-header">
+            <h2>Generated Image Preview</h2>
+            <span class="preview-meta" id="preview-dimensions"></span>
+          </div>
+          <div class="canvas-frame">
+            <canvas id="preview-canvas"></canvas>
+          </div>
+          <p class="preview-note">Rendered at 2&times; resolution as a crisp PNG ready to paste into Gmail, Outlook, LinkedIn, or Slack.</p>
+        </div>
+
+        <div class="summary-card">
+          <div class="preview-header">
+            <h2>Text Summary</h2>
+            <button type="button" id="btn-copy-text-inline" class="btn btn-small">Copy Text</button>
+          </div>
+          <pre id="text-summary" class="text-summary" aria-live="polite"></pre>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script src="./schedule.js"></script>
+  <script src="./renderer.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
